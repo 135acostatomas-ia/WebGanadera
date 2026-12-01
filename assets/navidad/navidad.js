@@ -135,7 +135,7 @@
     var tick = false;
     addEventListener('scroll', function () {
       if (tick) return; tick = true;
-      requestAnimationFrame(function () { tick = false; svg.classList.toggle('nv-off', (window.scrollY || pageYOffset) > 90); });
+      requestAnimationFrame(function () { tick = false; var off = (window.scrollY || pageYOffset) > 90; svg.classList.toggle('nv-off', off); document.documentElement.classList.toggle('nv-gl-off', off); });
     }, { passive: true });
   }
 
@@ -229,17 +229,19 @@
     fitCanvas(sc);
     prepararSprites();
     var n = mobile ? Math.round(CFG.copos / 2) : CFG.copos;
+    if (reduce) n = Math.round(n * 0.6);      // modo calmo: menos copos
     for (var i = 0; i < n; i++) flakes.push(nuevoCopo(true));
   }
   function tickNieve(dt, t) {
     sg.setTransform(dpr, 0, 0, dpr, 0, 0);
     sg.clearRect(0, 0, W, H);
-    var wind = Math.sin(t * 0.23) * 16 + Math.sin(t * 0.61) * 7;
+    var calm = reduce ? 0.35 : 1;              // modo calmo (el sistema pide menos movimiento): caída lenta y sin ráfagas
+    var wind = reduce ? 0 : Math.sin(t * 0.23) * 16 + Math.sin(t * 0.61) * 7;
     for (var i = 0; i < flakes.length; i++) {
       var f = flakes[i];
-      f.y += f.vy * dt;
-      f.x += (wind * (0.4 + f.d * 0.6) + Math.sin(t * f.sw + f.ph) * 13) * dt;
-      f.rot += f.vr * dt;
+      f.y += f.vy * dt * calm;
+      f.x += (wind * (0.4 + f.d * 0.6) + Math.sin(t * f.sw + f.ph) * 13 * calm) * dt;
+      f.rot += f.vr * dt * calm;
       if (f.y > H + 20) { flakes[i] = f = nuevoCopo(false); }
       if (f.x < -24) f.x = W + 20; else if (f.x > W + 24) f.x = -20;
       sg.globalAlpha = f.a;
@@ -391,16 +393,16 @@
     if (CFG.luces) luces();
     bastones();
     carrito();
-    if (reduce) return;                       // sin movimiento: solo gorro, luces fijas y adornos CSS
+    // Con "reducir movimiento" activado en el sistema: nieve calma (lenta, sin ráfagas) y sin trineo volador
     prepararNieve();
-    if (CFG.trineo) { fcv = el('canvas', 'nv-flycv', layer); fx = fcv.getContext('2d'); fitCanvas(fcv); }
+    if (CFG.trineo && !reduce) { fcv = el('canvas', 'nv-flycv', layer); fx = fcv.getContext('2d'); fitCanvas(fcv); }
     var last = performance.now(), t = 0;
     (function loop(now) {
       var dt = Math.min(0.05, (now - last) / 1000); last = now;
       if (!document.hidden) {
         t += dt;
         tickNieve(dt, t);
-        if (CFG.trineo) tickTrineo(dt);
+        if (fcv) tickTrineo(dt);
       }
       requestAnimationFrame(loop);
     })(last);

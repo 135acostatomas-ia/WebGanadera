@@ -61,3 +61,6 @@
 
 @media(prefers-reduced-motion:reduce){html:not(.nv-force-motion) .nv-hat,html:not(.nv-force-motion) .nv-lights .nv-glow{animation:none}}
 @media(prefers-reduced-motion:reduce){html:not(.nv-force-motion) .nv-santa svg{transform:none;animation:none!important}html:not(.nv-force-motion) .nv-santa .nv-wave,html:not(.nv-force-motion) .nv-santa .nv-sway,html:not(.nv-force-motion) .nv-santa .nv-eye{animation:none!important}}
+
+/* Mobile: con el menú desplegado la guirnalda (colgada del header) no tapa "Vacuno" */
+@media(max-width:980px){.nv-on:not(.nv-gl-off) .main-nav.nav-open ul{padding-top:44px}}
