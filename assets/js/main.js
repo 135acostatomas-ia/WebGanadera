@@ -176,7 +176,8 @@ const PASOS_PERSONALIZADOS_POR_KG = {
   "Dulce Choco Esnaola Lata": 0.2,
   "Dulce de Membrillo Esnaola Lata": 0.2,
   "Panceta Salada": 0.1,
-  "Panceta Ahumada": 0.1
+  "Panceta Ahumada": 0.1,
+  "Nuggets": 0.25
 };
 
 // Productos que se venden por unidad, aunque conservan el precio publicado por kilo.
