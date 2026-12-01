@@ -1,0 +1,14 @@
+# Archivos del repo que NO se publican en el Worker (sintaxis .gitignore)
+.git
+.gitignore
+.assetsignore
+.wrangler
+node_modules
+docs
+Claude outputs
+README.md
+wrangler.jsonc
+.DS_Store
+Thumbs.db
+*.log
+.vscode

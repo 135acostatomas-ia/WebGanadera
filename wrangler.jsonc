@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Sitio estático servido por el Worker existente (sin código de Worker, solo assets).
+  "name": "ganadera-panamericana",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    // Se publica la raíz del repo; lo que no es sitio se excluye en .assetsignore
+    "directory": ".",
+    // /catalogo -> catalogo.html, igual que hoy en producción
+    "html_handling": "auto-trailing-slash"
+  }
+  // Sin "routes": el dominio ganaderapanamericana.com ya está asociado al Worker
+  // en el panel de Cloudflare y wrangler no lo toca si no se declara acá.
+}
