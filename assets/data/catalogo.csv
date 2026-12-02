@@ -38,7 +38,7 @@ Carre,Cerdo,9100,carre_de_cerdo.jpg
 Carre americano,Cerdo,9100,
 Carre deshuesado,Cerdo,11100,carr_deshuesado_1_-_en_alta_1_.jpg
 Pechito,Cerdo,9100,pechito_de_cerdo_1.jpg
-Bondiola,Cerdo,9200,
+Bondiola,Cerdo,9500,
 Matambrito,Cerdo,16600,matambrito_1.jpg
 Churrasquito,Cerdo,15400,churrasquito_de_cerdo_1.jpg
 Solomillo,Cerdo,11600,solomillo_1.jpg
@@ -71,6 +71,9 @@ Mondongo,Achuras,11350,ganadera_panamericana_mondongo_1_-_en_alta.jpg
 Seso,Achuras,2990,
 Rabo,Achuras,11350,
 Quijada,Achuras,7990,
+Bofe,Achuras,2990,
+Gañote,Achuras,5150,
+Cuajo,Achuras,7360,
 Rebozadas de peceto,Elaborados,16000,milanesa_de_carne_1.jpg
 Rebozadas de pollo,Elaborados,9999,milanesa_de_pollo_1.jpg
 Hamburguesa de carne,Elaborados,17600,hamburguesas_de_carne.jpg
@@ -86,6 +89,7 @@ Morcilla vasca,Embutidos,12900,morcilla_vasca_1.jpg
 Morcilla Asturiana,Embutidos,32000,
 Chorizo colorado,Embutidos,29500,
 Nuggets,Elaborados,13500,
+Papas Smile Caritas,Elaborados,13500,
 Provoletta Parrillera en cazuela,Elaborados,4500,
 Panceta Salada,Embutidos,27900,
 Panceta Ahumada,Embutidos,27000,

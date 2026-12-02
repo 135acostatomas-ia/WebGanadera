@@ -155,6 +155,8 @@ const PRODUCTOS_POR_UNIDAD = new Set([
   "Centro",
   "Seso",
   "Rabo",
+  "Gañote",
+  "Cuajo",
   "Morcilla rosca",
   "Morcilla atada",
   "Morcilla vasca",
@@ -177,7 +179,8 @@ const PASOS_PERSONALIZADOS_POR_KG = {
   "Dulce de Membrillo Esnaola Lata": 0.2,
   "Panceta Salada": 0.1,
   "Panceta Ahumada": 0.1,
-  "Nuggets": 0.25
+  "Nuggets": 0.25,
+  "Papas Smile Caritas": 0.1
 };
 
 // Productos que se venden por unidad, aunque conservan el precio publicado por kilo.
