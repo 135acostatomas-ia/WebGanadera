@@ -185,6 +185,13 @@ const PASOS_PERSONALIZADOS_POR_KG = {
 
 // Productos que se venden por unidad, aunque conservan el precio publicado por kilo.
 const PRODUCTOS_UNIDAD_PESO_VARIABLE = {
+  // Referencia comercial: costillar entero con tapa de unos 8 kg.
+  // El peso real varía según la pieza y el recorte.
+  "Costillar": {
+    pesoEstimadoKg: 8,
+    preparacionesUnidad: ["Entero"],
+    avisoPresentacion: "1 unidad equivale a un costillar entero."
+  },
   // Fabricante: horma de 3,9 a 4,5 kg; referencia: punto medio.
   // https://www.puntadelagua.com.ar/productos/queso-cremoso-horma/
   "Queso cremoso Punta de Agua (por horma)": {
@@ -377,6 +384,7 @@ const RECOMENDACIONES_PRODUCTOS = {
 // Las claves coinciden con los nombres publicados en la hoja de productos.
 const PREPARACIONES_PRODUCTOS = {
   "Queso cremoso Punta de Agua (por horma)": ["Entera", "Cortada en 6 partes"],
+  "Costillar": ["Por peso", "Entero"],
   "Asado": ["Tira", "Banderita", "Marcado", "En una pieza"],
   "Colita": ["Entera", "Entera mechada"],
   "Lomo": ["Entero", "Churrasco grueso", "Churrasco fino"],
