@@ -1914,7 +1914,7 @@ function toggleMenu() {
 // ---- BANNER SLIDER ----
 const bannerState = {};
 const bannerDuraciones = {
-  'banner-home': [5000, 5000, 10000]
+  'banner-home': [6000, 5000, 5000, 10000]
 };
 
 function programarBanner(id) {
