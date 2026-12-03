@@ -18,6 +18,9 @@
   html{scroll-behavior:smooth}
 }
 #sorteo{scroll-margin-top:90px}
+/* Oculta hasta tocar el banner o "Ver sorteo" (ver abrirSorteo en sorteo.js) */
+.sorteo[hidden]{display:none !important}
+#sorteo-titulo:focus{outline:none}
 
 /* ---------- 1) Slide del carrusel (todo el banner es un link) ---------- */
 .banner-slide-sorteo{

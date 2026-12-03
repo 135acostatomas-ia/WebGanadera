@@ -217,7 +217,38 @@
     });
   }
 
-  function init() { initPremios(); initFormulario(); }
+  /* ---------------- Mostrar la sección ---------------- */
+  // La sección arranca oculta: se abre desde el banner, la franja o una URL con #sorteo.
+  function abrirSorteo() {
+    var seccion = document.getElementById("sorteo");
+    if (!seccion) return;
+    seccion.hidden = false;
+    var reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    seccion.scrollIntoView({ behavior: reducir ? "auto" : "smooth", block: "start" });
+    var titulo = document.getElementById("sorteo-titulo");
+    if (titulo) {
+      titulo.tabIndex = -1;
+      titulo.focus({ preventScroll: true });
+    }
+  }
+
+  function initApertura() {
+    document.addEventListener("click", function (e) {
+      var link = e.target.closest && e.target.closest('a[href="#sorteo"]');
+      if (!link || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      abrirSorteo();
+    });
+    function abrirSegunHash() { if (window.location.hash === "#sorteo") abrirSorteo(); }
+    window.addEventListener("hashchange", abrirSegunHash);
+    abrirSegunHash();
+    // Al terminar de cargar se repite: la carga puede cortar el scroll y sacar el foco.
+    if (document.readyState !== "complete") {
+      window.addEventListener("load", function () { setTimeout(abrirSegunHash, 0); });
+    }
+  }
+
+  function init() { initPremios(); initFormulario(); initApertura(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
