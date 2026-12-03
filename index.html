@@ -28,6 +28,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Libre+Franklin:wght@400;700&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css?v=20261104-social-center">
+<link rel="stylesheet" href="assets/css/sorteo.css?v=20261203-1">
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -96,7 +97,14 @@ src="https://www.facebook.com/tr?id=908177125563954&ev=PageView&noscript=1"
 <!-- ===== BANNER SLIDER HOME ===== --> 
 <section class="banner-slider" id="banner-home">
   <div class="banner-track" id="banner-home-track">
-    <div class="banner-slide">
+    <a class="banner-slide banner-slide-sorteo" href="#sorteo" aria-label="Sorteo Navideño: hacé tu compra y participá por alguno de los tres premios. Ver el sorteo">
+      <picture>
+        <source media="(max-width:560px)" srcset="assets/img/sorteo/banner-sorteo-mobile.webp">
+        <source media="(max-width:1100px)" srcset="assets/img/sorteo/banner-sorteo-1280.webp">
+        <img src="assets/img/sorteo/banner-sorteo.webp" alt="Sorteo Navideño. Hacé tu compra y participá por alguno de los tres premios." width="2048" height="682">
+      </picture>
+    </a>
+    <div class="banner-slide banner-slide-match-first">
       <img src="assets/img/banners/banner-1.png" alt="Envío gratis desde $60.000">
       <div class="banner-overlay"></div>
       <div class="banner-caption">
@@ -133,8 +141,16 @@ src="https://www.facebook.com/tr?id=908177125563954&ev=PageView&noscript=1"
     <span class="active" onclick="irASlide('banner-home',0)"></span>
     <span onclick="irASlide('banner-home',1)"></span>
     <span onclick="irASlide('banner-home',2)"></span>
+    <span onclick="irASlide('banner-home',3)"></span>
   </div>
 </section>
+
+<!-- ===== FRANJA DEL SORTEO (debajo de los banners) ===== -->
+<a class="sorteo-strip" href="#sorteo">
+  <svg class="sorteo-strip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"></path><path d="M12 8c-1.5-4-6-4.5-6-2s3 2 6 2Zm0 0c1.5-4 6-4.5 6-2s-3 2-6 2Z"></path></svg>
+  <span class="sorteo-strip-text"><strong>Sorteo Navideño</strong> <em>· 3 premios · 20 de diciembre</em></span>
+  <span class="sorteo-strip-cta">Ver sorteo</span>
+</a>
  
 <!-- ===== CARRUSEL DEL CATALOGO ===== -->
 <section class="carrusel-section">
@@ -144,6 +160,112 @@ src="https://www.facebook.com/tr?id=908177125563954&ev=PageView&noscript=1"
   </div>
   <div class="carrusel-track-wrap">
     <div class="carrusel-track" id="carrusel-track"></div>
+  </div>
+</section>
+
+<!-- ===== SORTEO NAVIDEÑO ===== -->
+<section class="sorteo" id="sorteo" aria-labelledby="sorteo-titulo">
+  <div class="container">
+    <header class="sorteo-head">
+      <span class="sorteo-eyebrow">Sorteo Navideño 2026</span>
+      <h2 id="sorteo-titulo">Participá por 3 premios</h2>
+      <p class="sorteo-date">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg>
+        <span>Se sortea el <strong>20 de diciembre</strong></span>
+      </p>
+    </header>
+
+    <div class="prize-grid">
+      <article class="prize-card" data-premio="1">
+        <button type="button" class="prize-head" id="premio-1-btn" aria-expanded="false" aria-controls="premio-1-panel">
+          <span class="prize-medal">1º</span>
+          <span class="prize-info"><small>1º Premio</small><strong>Banquete Ganadera</strong><span>Parrillada y picada de entrada para 12 personas</span></span>
+          <span class="prize-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span>
+        </button>
+        <button type="button" class="prize-close" aria-label="Cerrar el 1º premio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"></path></svg></button>
+        <div class="prize-panel" id="premio-1-panel" role="region" aria-labelledby="premio-1-btn">
+          <div class="prize-panel-inner">
+            <img src="assets/img/sorteo/premio-1.webp" loading="lazy" width="920" height="1600" alt="1º premio, Banquete Ganadera. Parrilla: 3 kg de asado, 2 kg de vacío, 1 kg de entraña, 1,5 kg de bondiola, 1 kg de chorizo puro cerdo, ½ kg de morcilla y 2 provoletas parrilleras. Picada de entrada: ½ kg de jamón crudo, ½ kg de longaniza, ½ kg de provolone, dulce de membrillo y 2 baguetines. Para el fuego: 2 bolsas de carbón grande, 1 bolsa de leña y maderitas.">
+          </div>
+        </div>
+      </article>
+
+      <article class="prize-card" data-premio="2">
+        <button type="button" class="prize-head" id="premio-2-btn" aria-expanded="false" aria-controls="premio-2-panel">
+          <span class="prize-medal">2º</span>
+          <span class="prize-info"><small>2º Premio</small><strong>La Picada Gourmet</strong><span>Fiambres y quesos selectos para 12 personas</span></span>
+          <span class="prize-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span>
+        </button>
+        <button type="button" class="prize-close" aria-label="Cerrar el 2º premio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"></path></svg></button>
+        <div class="prize-panel" id="premio-2-panel" role="region" aria-labelledby="premio-2-btn">
+          <div class="prize-panel-inner">
+            <img src="assets/img/sorteo/premio-2.webp" loading="lazy" width="920" height="1600" alt="2º premio, La Picada Gourmet. Fiambres, ½ kg de cada uno: jamón crudo, jamón cocido natural, salamín picado fino y longaniza. Quesos, ½ kg de cada uno: sardo fresco, provolone, gouda, Mar del Plata y provoleta, más 300 g de roquefort. Para acompañar: dulce de membrillo, dulce de batata, miel de 250 g y baguetines.">
+          </div>
+        </div>
+      </article>
+
+      <article class="prize-card" data-premio="3">
+        <button type="button" class="prize-head" id="premio-3-btn" aria-expanded="false" aria-controls="premio-3-panel">
+          <span class="prize-medal">3º</span>
+          <span class="prize-info"><small>3º Premio</small><strong>El Finde Parrillero</strong><span>Parrillada completa para 6 personas</span></span>
+          <span class="prize-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span>
+        </button>
+        <button type="button" class="prize-close" aria-label="Cerrar el 3º premio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"></path></svg></button>
+        <div class="prize-panel" id="premio-3-panel" role="region" aria-labelledby="premio-3-btn">
+          <div class="prize-panel-inner">
+            <img src="assets/img/sorteo/premio-3.webp" loading="lazy" width="920" height="1600" alt="3º premio, El Finde Parrillero. Parrilla: 2,5 kg de asado, 1 kg de vacío, ½ kg de chorizo, ½ kg de morcilla, 2 provoletas parrilleras, 1 bolsa de carbón grande, maderitas y sazón barbacoa.">
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="sorteo-participar">
+      <div class="sorteo-box">
+        <h3>¿Cómo participo?</h3>
+        <ol class="sorteo-steps">
+          <li><strong>Hacé tu pedido online</strong>Armalo desde el catálogo y envialo por WhatsApp. Participan los pedidos online de diciembre.</li>
+          <li><strong>Guardá tu ticket</strong>Va con tu pedido. Sacale una foto bien clara.</li>
+          <li><strong>Completá el formulario</strong>Con tu nombre, tu teléfono y la foto del ticket. ¡Y listo, ya estás participando!</li>
+        </ol>
+        <p class="sorteo-nota">Cuantas más compras hagas con nosotros, más chances tenés de ganar.</p>
+      </div>
+
+      <div class="sorteo-box" id="sorteo-participar">
+        <h3>Quiero participar</h3>
+        <form class="sorteo-form" id="sorteo-form" novalidate>
+          <div class="sorteo-field sorteo-hp" aria-hidden="true">
+            <label for="sorteo-website">Dejá este campo vacío</label>
+            <input type="text" id="sorteo-website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="sorteo-field">
+            <label for="sorteo-nombre">Nombre y apellido</label>
+            <input type="text" id="sorteo-nombre" name="nombre" autocomplete="name" maxlength="80" required>
+          </div>
+          <div class="sorteo-field">
+            <label for="sorteo-telefono">Tu teléfono (el de tus pedidos)</label>
+            <input type="tel" id="sorteo-telefono" name="telefono" inputmode="numeric" autocomplete="tel-national" placeholder="1141951939" maxlength="20" required>
+            <p class="sorteo-hint">10 números, sin 0 y sin 15. Ejemplo: 1141951939</p>
+          </div>
+          <div class="sorteo-field">
+            <span class="sorteo-label">Foto de tu ticket</span>
+            <label class="sorteo-file">
+              <input type="file" name="ticket" accept="image/*" required>
+              <span class="sorteo-file-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h1.5l1.2-2h6.6l1.2 2H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8Z"></path><circle cx="12" cy="13" r="3.5"></circle></svg></span>
+              <span class="sorteo-file-text"><strong>Elegí o sacá la foto</strong><span class="sorteo-file-name">Todavía no elegiste ninguna foto</span></span>
+            </label>
+          </div>
+          <p class="sorteo-msg" role="alert" aria-live="assertive"></p>
+          <button type="submit" class="sorteo-submit"><span class="spinner" aria-hidden="true"></span><span class="label">Participar</span></button>
+          <p class="sorteo-privacy">Usamos tus datos solo para el sorteo.</p>
+        </form>
+        <div class="sorteo-ok" role="status">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m8 12.5 2.8 2.8L16 9.5"></path></svg>
+          <h4>¡Listo, ya estás participando!</h4>
+          <p>¡Mucha suerte! El 20 de diciembre sorteamos los 3 premios.</p>
+          <button type="button">Cargar otro ticket</button>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -312,7 +434,8 @@ src="https://www.facebook.com/tr?id=908177125563954&ev=PageView&noscript=1"
 </button>
  
 <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js"></script>
-<script src="assets/js/main.js?v=20261012-ga4"></script>
+<script src="assets/js/main.js?v=20261203-sorteo"></script>
+<script src="assets/js/sorteo.js?v=20261203-1" defer></script>
  
 <!-- OVERLAY -->
 <div id="carrito-overlay" class="carrito-overlay"></div>
