@@ -180,6 +180,7 @@
 
   /* ---------- Nieve: cristales de seis puntas (sprites) + puntitos lejanos, con parallax y viento ---------- */
   var flakes = [], sc, sg, sprites = [];
+  var nieveRestante = 0;                       // segundos que le quedan a la nieve; en 0 no nacen copos
   // Dibuja un cristal: 6 brazos con ramas, contorno azulado para que se vea sobre fondo claro y trazo blanco encima
   function dibujarCristal(g, R, tipo) {
     function brazos(ancho, color) {
@@ -218,9 +219,9 @@
       sprites.push({ c: c, r: R + 4 });
     }
   }
-  function nuevoCopo(inicio) {
+  function nuevoCopo() {
     var d = rnd(0.2, 1);
-    return { x: rnd(0, W), y: inicio ? rnd(0, H) : rnd(-30, -4), d: d, r: 1 + d * 1.5, vy: 20 + d * 46, ph: rnd(0, 6.28), sw: rnd(0.6, 1.4),
+    return { x: rnd(0, W), y: rnd(-30, -4), d: d, r: 1 + d * 1.5, vy: 20 + d * 46, ph: rnd(0, 6.28), sw: rnd(0.6, 1.4),
       a: 0.5 + d * 0.5, rot: rnd(0, 6.28), vr: rnd(-0.7, 0.7), cristal: d > 0.68, tipo: (Math.random() * 3) | 0, size: 11 + d * 13 };
   }
   function prepararNieve() {
@@ -228,21 +229,61 @@
     sg = sc.getContext('2d');
     fitCanvas(sc);
     prepararSprites();
+    activarNieve();
+    vigilarSecciones();
+  }
+  // Nieva durante unos segundos. Si ya está nevando extiende el tiempo y completa los copos que falten.
+  function activarNieve(segundos) {
+    nieveRestante = segundos || 10;
     var n = mobile ? Math.round(CFG.copos / 2) : CFG.copos;
     if (reduce) n = Math.round(n * 0.6);      // modo calmo: menos copos
-    for (var i = 0; i < n; i++) flakes.push(nuevoCopo(true));
+    while (flakes.length < n) {
+      var f = nuevoCopo();
+      f.y -= f.vy * (reduce ? 0.35 : 1) * rnd(0, 6);   // entran por arriba, repartidos en los primeros segundos
+      flakes.push(f);
+    }
+  }
+  // Vuelve a nevar cuando el usuario pasa a otra sección y se queda ahí.
+  // La sección actual es la que cruza el centro de la pantalla.
+  function vigilarSecciones() {
+    addEventListener('hashchange', function () { activarNieve(); });
+    addEventListener('pageshow', function (e) { if (e.persisted) activarNieve(); });   // botón "atrás"
+    if (!window.IntersectionObserver) return;
+    var actual = null, candidata = null, timer, ultimoScroll = -1e9;
+    addEventListener('scroll', function () { ultimoScroll = performance.now(); }, { passive: true });
+    var obs = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (e.isIntersecting) candidata = e.target;
+        else if (candidata === e.target) candidata = null;
+      });
+      clearTimeout(timer);
+      if (!candidata || candidata === actual) return;
+      // si cambió porque la página se reacomodó (carga, tarjetas que se abren) y no por scroll, no nieva
+      if (!actual || performance.now() - ultimoScroll > 300) { actual = candidata; return; }
+      timer = setTimeout(function () {
+        actual = candidata;
+        var foco = document.activeElement;
+        if (!foco || !/^(INPUT|TEXTAREA|SELECT)$/.test(foco.tagName)) activarNieve();   // no molestar a quien escribe
+      }, 600);
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    document.querySelectorAll('body > section, body > header:not(.page-header), body > footer').forEach(function (s) { obs.observe(s); });
   }
   function tickNieve(dt, t) {
+    if (!flakes.length) return;                // sin copos no se dibuja nada
+    nieveRestante = Math.max(0, nieveRestante - dt);
     sg.setTransform(dpr, 0, 0, dpr, 0, 0);
     sg.clearRect(0, 0, W, H);
     var calm = reduce ? 0.35 : 1;              // modo calmo (el sistema pide menos movimiento): caída lenta y sin ráfagas
     var wind = reduce ? 0 : Math.sin(t * 0.23) * 16 + Math.sin(t * 0.61) * 7;
-    for (var i = 0; i < flakes.length; i++) {
+    for (var i = flakes.length - 1; i >= 0; i--) {
       var f = flakes[i];
       f.y += f.vy * dt * calm;
       f.x += (wind * (0.4 + f.d * 0.6) + Math.sin(t * f.sw + f.ph) * 13 * calm) * dt;
       f.rot += f.vr * dt * calm;
-      if (f.y > H + 20) { flakes[i] = f = nuevoCopo(false); }
+      if (f.y > H + 20) {
+        if (!nieveRestante) { flakes.splice(i, 1); continue; }
+        flakes[i] = f = nuevoCopo();
+      }
       if (f.x < -24) f.x = W + 20; else if (f.x > W + 24) f.x = -20;
       sg.globalAlpha = f.a;
       if (f.cristal) {
