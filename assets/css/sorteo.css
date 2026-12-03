@@ -444,3 +444,5 @@
 @media (prefers-reduced-motion:reduce){
   .prize-panel,.prize-head,.prize-close,.prize-toggle{transition:none}
 }
+
+.sorteo-nota a,.sorteo-privacy a{color:inherit;text-decoration:underline;font-weight:700}
