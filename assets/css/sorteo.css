@@ -57,7 +57,7 @@
 .banner-slide-sorteo:focus-visible{outline:3px solid var(--sorteo-gold);outline-offset:-6px}
 @media (max-width:560px){
   /* El banner vertical del sorteo necesita un poco más de alto: todos los slides de la home lo comparten */
-  #banner-home .banner-slide{height:clamp(440px,115vw,480px)}
+  #banner-home .banner-slide{height:clamp(470px,126vw,520px)}
   .banner-slide-sorteo::before{display:none}
   .banner-slide-sorteo picture img{object-fit:cover;object-position:center 50%}
 }
