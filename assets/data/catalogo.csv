@@ -1,30 +1,30 @@
 nombre,categoria,precio,imagen
-Asado,Vacuno,16900,asado.jpg
-Vacío,Vacuno,22500,vac_o_1.jpg
+Asado,Vacuno,17900,asado.jpg
+Vacío,Vacuno,23500,vac_o_1.jpg
 Falda parrillera,Vacuno,13700,falda_parrillera.jpg
 Tapa de asado,Vacuno,18400,tapa_de_asado_1.jpg
 Asado americano,Vacuno,19500,asado_americano.jpg
-Costillar,Vacuno,16900,
-Nalga,Vacuno,21600,nalga.jpg
-Bola de lomo,Vacuno,16900,bola_de_lomo.jpg
-Cuadrada,Vacuno,16900,cuadrada.jpg
-Peceto,Vacuno,22500,peceto.jpg
+Costillar,Vacuno,17900,
+Nalga,Vacuno,22500,nalga.jpg
+Bola de lomo,Vacuno,17900,bola_de_lomo.jpg
+Cuadrada,Vacuno,17900,cuadrada.jpg
+Peceto,Vacuno,23500,peceto.jpg
 Palomita,Vacuno,17600,palomita_1.jpg
 Roast beef,Vacuno,17600,roast_beef.jpg
 Paleta,Vacuno,17600,paleta.jpg
 Colita,Vacuno,23500,colita_de_cuadril.jpg
 Matambre,Vacuno,17600,matambre_1.jpg
 Osobuco del Rey,Vacuno,10999,osobuco-del-rey.png
-Tomahawk,Vacuno,19500,tomahawk.jpg
+Tomahawk,Vacuno,18900,tomahawk.jpg
 Lomo,Vacuno,29500,lomo.jpg
-Cuadril,Vacuno,20600,cuadril.jpg
-Ojo de bife,Vacuno,24590,ojo_de_bife.jpg
+Cuadril,Vacuno,21500,cuadril.jpg
+Ojo de bife,Vacuno,25900,ojo_de_bife.jpg
 Arañita,Vacuno,17600,arañita.png
-Picaña,Vacuno,22500,pica_a_1_3.jpg
-Riñonada,Vacuno,20600,ri_onada_de_cuadril.jpg
-Bife de chorizo,Vacuno,24590,bife_de_chorizo.jpg
-Bife ancho,Vacuno,17800,bife_ancho.jpg
-Bife angosto,Vacuno,17900,bife_angosto.jpg
+Picaña,Vacuno,23500,pica_a_1_3.jpg
+Riñonada,Vacuno,21500,ri_onada_de_cuadril.jpg
+Bife de chorizo,Vacuno,25900,bife_de_chorizo.jpg
+Bife ancho,Vacuno,18800,bife_ancho.jpg
+Bife angosto,Vacuno,18900,bife_angosto.jpg
 Entraña,Vacuno,29500,entrana.jpg
 Tapa de nalga,Vacuno,18400,tapa_de_nalga.jpg
 Marucha,Vacuno,16900,marucha.jpg
@@ -34,17 +34,18 @@ Espinazo,Vacuno,5500,espinazo.jpg
 Picada Especial,Vacuno,17600,carne-picada.jpg
 Falda Puchero,Vacuno,13700,falda_puchero.jpg
 Chiquizuela,Vacuno,10999,
-Carre,Cerdo,9100,carre_de_cerdo.jpg
+Carre,Cerdo,9500,carre_de_cerdo.jpg
 Carre americano,Cerdo,9100,
 Carre deshuesado,Cerdo,11100,carr_deshuesado_1_-_en_alta_1_.jpg
-Pechito,Cerdo,9100,pechito_de_cerdo_1.jpg
-Bondiola,Cerdo,9500,
+Pechito,Cerdo,9500,pechito_de_cerdo_1.jpg
+Bondiola,Cerdo,9900,
 Matambrito,Cerdo,16600,matambrito_1.jpg
-Churrasquito,Cerdo,15400,churrasquito_de_cerdo_1.jpg
+Churrasquito,Cerdo,16500,churrasquito_de_cerdo_1.jpg
 Solomillo,Cerdo,11600,solomillo_1.jpg
 Ribs de cerdo,Cerdo,12900,
 Paleta de cerdo,Cerdo,6900,
 Jamon,Cerdo,7500,jam_n_de_cerdo_1.jpg
+Pulpa de cerdo para milanesa,Cerdo,10500,nalga_cerdo.jpg
 Nalga de cerdo,Cerdo,9900,nalga-cerdo.png
 Peceto de cerdo,Cerdo,9900,peceto-cerdo.png
 Bola de lomo de cerdo,Cerdo,9900,bola_de_lomo_de_cerdo2.jpg
@@ -53,10 +54,10 @@ Colita de cuadril de cerdo,Cerdo,9900,colita_de_cuadril.jpg
 Cuadrada de cerdo,Cerdo,9900,cuadrada_cerdo.jpg
 Tortuguita de cerdo,Cerdo,9900,
 Osobuco de cerdo,Cerdo,5000,osobuco-de-cerdo.png
-Pollo Entero,Pollo,5200,pollo_entero_1.jpg
-Pata y Muslo,Pollo,5200,pata_muslo_1.jpg
-Pata y muslo deshuesado,Pollo,11000,pata-muslo-desg.png
-Suprema,Pollo,12500,suprema.jpg
+Pollo Entero,Pollo,5500,pollo_entero_1.jpg
+Pata y Muslo,Pollo,5500,pata_muslo_1.jpg
+Pata y muslo deshuesado,Pollo,11500,pata-muslo-desg.png
+Suprema,Pollo,12900,suprema.jpg
 Alitas,Pollo,2900,alas_pollo.png
 Mollejas,Achuras,35300,molleja_1.jpg
 Chinchulín,Achuras,7250,chinchulin_1.jpg
@@ -96,8 +97,12 @@ Panceta Ahumada,Embutidos,27000,
 Espinazo 3kg,Combos,14999,
 Pata y Muslo 3kg,Combos,12900,
 Suprema 2kg,Combos,23500,
-Picada Especial 2kg,Combos,31400,
+Picada Especial 2kg,Combos,27000,
 Osobuco 2kg,Combos,20900,
+Cuadrada 2kg,Combos,34000,
+Bola de lomo 2kg,Combos,34000,
+Paleta 2kg,Combos,33500,
+Roast beef 2kg,Combos,33500,
 Bolsa Sazón Knorr (varios),Almacén,3150,bolsa-sazon-knorr.png
 Bolsa Sazón Barbacoa,Almacén,3200,bolsa-sazon-barbacoa.png
 Aceite girasol Natura 900 cc,Fiambrería,4970,
@@ -149,4 +154,4 @@ Salamín picado fino Los Calvos,Fiambrería,33000,
 Matambritos caseros de carne,Fiambrería,33900,
 Matambritos caseros de pollo,Fiambrería,29000,
 Carre 2kg,Combos,16200,
-Asado 5 costillas,Vacuno,8900,
+Asado 5 costillas,Vacuno,9900,

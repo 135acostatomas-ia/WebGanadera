@@ -102,6 +102,10 @@ const IMAGENES_PRODUCTOS = {
   "Suprema 2kg": "assets/img/pollo/suprema.jpg",
   "Picada Especial 2kg": "assets/img/vacuno/carne-picada.jpg",
   "Osobuco 2kg": "assets/img/vacuno/osobuco_1.jpg",
+  "Cuadrada 2kg": "assets/img/vacuno/cuadrada.jpg",
+  "Bola de lomo 2kg": "assets/img/vacuno/bola_de_lomo.jpg",
+  "Paleta 2kg": "assets/img/vacuno/paleta.jpg",
+  "Roast beef 2kg": "assets/img/vacuno/roast_beef.jpg",
   "Carre 2kg": "assets/img/cerdo/carre_de_cerdo.jpg",
   "Matambrito 1kg": "assets/img/cerdo/matambrito_1.jpg",
   "Lomo 1kg": "assets/img/vacuno/lomo.jpg",
@@ -279,6 +283,7 @@ const RECOMENDACIONES_PRODUCTOS = {
   "Ribs de cerdo": "Ideales para horno o parrilla, especialmente con salsa barbacoa.",
   "Paleta de cerdo": "Recomendada para horno, guisos, braseados o carne desmechada.",
   "Jamon": "Ideal para horno, bifes, milanesas o preparaciones rellenas.",
+  "Pulpa de cerdo para milanesa": "Pulpa magra del jamón deshuesado, ideal para milanesas, bifes o salteados.",
   "Nalga de cerdo": "Corte magro para milanesas, bifes, horno o salteados.",
   "Peceto de cerdo": "Ideal para horno, medallones, milanesas o cocciones con salsa.",
   "Bola de lomo de cerdo": "Versátil para milanesas, bifes, salteados o cacerola.",
@@ -367,6 +372,10 @@ const RECOMENDACIONES_PRODUCTOS = {
   ,"Matambre 1kg": "Clásico para parrilla, arrollado, pizza de matambre o cocción al horno."
   ,"Picada Especial 2kg": "Rendidora para hamburguesas, albóndigas, empanadas o pastel de papa."
   ,"Osobuco 2kg": "Perfecto para guisos, pucheros y estofados abundantes."
+  ,"Cuadrada 2kg": "Recomendada para milanesas, bifes y preparaciones al horno."
+  ,"Bola de lomo 2kg": "Muy versátil para milanesas, bifes, horno o cacerola."
+  ,"Paleta 2kg": "Ideal para guisos, estofados, horno, milanesas o carne desmechada."
+  ,"Roast beef 2kg": "Perfecto para guisos, estofados, horno, hamburguesas o carne picada."
   ,"Paleta 1kg": "Ideal para guisos, estofados, horno, milanesas o carne desmechada."
   ,"Cuadrada 1kg": "Recomendada para milanesas, bifes y preparaciones al horno."
   ,"Nalga 1kg": "Corte magro, ideal para milanesas, bifes, escalopes o al horno."
@@ -406,6 +415,7 @@ const PREPARACIONES_PRODUCTOS = {
   "Carre deshuesado": ["Churrasco fino", "Churrasco grueso", "En un trozo"],
   "Cuadril de cerdo": ["Cortado fino", "Cortado grueso", "En un trozo"],
   "Jamon": ["Churrasco fino", "Churrasco grueso"],
+  "Pulpa de cerdo para milanesa": ["Cortadas finas", "Cortadas gruesas", "En un trozo"],
   "Nalga de cerdo": ["Cortadas finas", "Cortadas gruesas", "En un trozo"],
   "Peceto de cerdo": ["Cortadas finas", "Cortadas gruesas", "En un trozo"],
   "Bola de lomo de cerdo": ["Cortadas finas", "Cortadas gruesas", "En un trozo"],
