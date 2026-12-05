@@ -1876,15 +1876,17 @@ async function renderProductos() {
     renderCarruselOfertas(combos);
     renderOfertas(combos);
 
-    // Ubicar el producto enlazado una vez que la planilla y las tarjetas estén listas.
+    // Los enlaces compartidos con ?producto=... funcionan como enlaces profundos:
+    // muestran la categoría y abren directamente la ficha con imagen y cantidad.
     const parametros = new URLSearchParams(window.location.search);
     const productoEnlazado = parametros.get("producto");
     if (productoEnlazado) {
-      if (parametros.get("detalle") === "1" && document.getElementById("prod-grid") && !vistaActual) {
+      const esCatalogo = window.location.pathname.includes("catalogo");
+      if (esCatalogo && document.getElementById("prod-grid") && !vistaActual) {
         elegirVista("grid");
       }
-      highlightProducto(productoEnlazado, window.location.pathname.includes("ofertas.html"));
-      if (parametros.get("detalle") === "1" && window.location.pathname.includes("catalogo.html")) {
+      highlightProducto(productoEnlazado, window.location.pathname.includes("ofertas"));
+      if (esCatalogo) {
         abrirProductoDetalle(encodeURIComponent(productoEnlazado));
       }
     }
