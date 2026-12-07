@@ -602,6 +602,7 @@ let todosLosProductos = [];
 let vistaActual = localStorage.getItem("vista-catalogo") || null; // null = no eligió todavía
 let productoModalActual = null;
 let cantidadProductoModal = 0;
+let cantidadProductoModalAjustada = false;
 let productoModalTrigger = null;
 let preparacionProductoModal = "";
 
@@ -1264,6 +1265,7 @@ function abrirProductoDetalle(nombreCodificado) {
     ? null
     : carrito.find(i => i.nombre === producto.nombre && !i.preparacion);
   preparacionProductoModal = "";
+  cantidadProductoModalAjustada = false;
   cantidadProductoModal = item ? item.cantidad : pasoProducto(producto.nombre, producto.categoria, preparacionProductoModal);
 
   const imagenProducto = obtenerImagenProducto(producto);
@@ -1353,15 +1355,16 @@ function actualizarPresentacionCompraProductoDetalle() {
 
 function seleccionarPreparacionProductoDetalle(preparacion) {
   if (!productoModalActual) return;
+  const { nombre, categoria } = productoModalActual;
+  const cambiaUnidad = esProductoPorUnidad(nombre, categoria, preparacionProductoModal)
+    !== esProductoPorUnidad(nombre, categoria, preparacion);
   preparacionProductoModal = preparacion;
 
-  const existente = carrito.find(i =>
-    i.nombre === productoModalActual.nombre && i.preparacion === preparacion
-  );
-
-  cantidadProductoModal = existente
-    ? existente.cantidad
-    : pasoProducto(productoModalActual.nombre, productoModalActual.categoria, preparacion);
+  const existente = carrito.find(i => i.nombre === nombre && i.preparacion === preparacion);
+  if (cambiaUnidad) cantidadProductoModalAjustada = false;
+  if (!cantidadProductoModalAjustada) {
+    cantidadProductoModal = existente?.cantidad ?? pasoProducto(nombre, categoria, preparacion);
+  }
 
   const botonAgregar = document.getElementById("producto-modal-agregar");
   botonAgregar.disabled = false;
@@ -1379,6 +1382,7 @@ function cambiarCantidadProductoDetalle(direccion) {
   );
   const nuevaCantidad = Math.round((cantidadProductoModal + direccion * paso) * 100) / 100;
   cantidadProductoModal = Math.max(paso, nuevaCantidad);
+  cantidadProductoModalAjustada = true;
   actualizarCantidadProductoDetalle();
 }
 
