@@ -128,6 +128,7 @@ const IMAGENES_PRODUCTOS = {
 
 // Productos que se venden por unidad/presentación y NO por kilo
 const PRODUCTOS_POR_UNIDAD = new Set([
+  "Tapa de Bife",
   "Provoletta Parrillera en cazuela",
 
   "Bolsa Sazón Knorr (varios)",
@@ -595,6 +596,17 @@ if (localStorage.getItem(MIGRACION_QUESO_POR_HORMA) !== "1") {
     item.preparacion = item.preparacion || "Entera";
   });
   localStorage.setItem(MIGRACION_QUESO_POR_HORMA, "1");
+  localStorage.setItem("carrito", JSON.stringify(carrito));
+}
+
+// Ajusta cantidades fraccionarias de Tapa de Bife guardadas antes de la venta por pieza.
+const tapasDeBifeFraccionarias = carrito.filter(item =>
+  item.nombre === "Tapa de Bife" && item.cantidad > 0 && !Number.isInteger(item.cantidad)
+);
+if (tapasDeBifeFraccionarias.length) {
+  tapasDeBifeFraccionarias.forEach(item => {
+    item.cantidad = Math.max(1, Math.round(item.cantidad));
+  });
   localStorage.setItem("carrito", JSON.stringify(carrito));
 }
 
