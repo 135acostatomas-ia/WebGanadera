@@ -266,7 +266,7 @@ const RECOMENDACIONES_PRODUCTOS = {
   "Bife angosto": "Recomendado para parrilla, plancha o bifes a la criolla.",
   "Entraña": "Ideal para parrilla o plancha con cocción rápida.",
   "Tapa de nalga": "Buena para horno, milanesas, escalopes o carne rellena.",
-  "Marucha": "Sabrosa y versátil para parrilla, plancha, horno o estofados.",
+  "Tapa de Bife": "Sabrosa y versátil para parrilla, plancha, horno o estofados.",
   "Tortuguita": "Ideal para guisos, estofados, horno o milanesas.",
   "Osobuco": "Perfecto para guisos, pucheros y estofados de cocción lenta.",
   "Espinazo": "Aporta mucho sabor a caldos, sopas, pucheros y guisos.",
@@ -599,14 +599,18 @@ if (localStorage.getItem(MIGRACION_QUESO_POR_HORMA) !== "1") {
   localStorage.setItem("carrito", JSON.stringify(carrito));
 }
 
-// Ajusta cantidades fraccionarias de Tapa de Bife guardadas antes de la venta por pieza.
-const tapasDeBifeFraccionarias = carrito.filter(item =>
-  item.nombre === "Tapa de Bife" && item.cantidad > 0 && !Number.isInteger(item.cantidad)
+// Unifica Marucha y Tapa de Bife en los carritos guardados.
+const tapasDeBifeGuardadas = carrito.filter(item =>
+  item.categoria === "Vacuno" && ["Marucha", "Tapa de Bife"].includes(item.nombre)
 );
-if (tapasDeBifeFraccionarias.length) {
-  tapasDeBifeFraccionarias.forEach(item => {
-    item.cantidad = Math.max(1, Math.round(item.cantidad));
-  });
+if (tapasDeBifeGuardadas.some(item => item.nombre === "Marucha" || !Number.isInteger(item.cantidad))
+    || tapasDeBifeGuardadas.length > 1) {
+  const [primera, ...duplicadas] = tapasDeBifeGuardadas;
+  primera.nombre = "Tapa de Bife";
+  primera.cantidad = tapasDeBifeGuardadas.reduce((total, item) =>
+    total + Math.max(1, Math.round(item.cantidad)), 0
+  );
+  carrito = carrito.filter(item => !duplicadas.includes(item));
   localStorage.setItem("carrito", JSON.stringify(carrito));
 }
 
