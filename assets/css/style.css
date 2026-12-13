@@ -436,31 +436,42 @@ body.producto-modal-open{overflow:hidden}
 }
 /* ---- OFERTAS ---- */
 .ofertas-intro{background:#fff;border-left:4px solid var(--red);border-radius:0 4px 4px 0;padding:14px 18px;margin-bottom:36px;font-size:14px;color:var(--grey);line-height:1.6;display:flex;gap:12px;align-items:flex-start}
-.ofertas-cols-wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;align-items:start}
-
-/* Acordeón de columna */
-.oferta-col-titulo{font-family:var(--font-title);color:var(--color-store-font);font-size:16px;font-weight:900;padding:12px 16px;background:#fff;border:1px solid var(--grey-300);border-radius:6px;margin-bottom:0;text-transform:uppercase;letter-spacing:.5px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:background .2s}
-.oferta-col-titulo:hover{background:var(--grey-500)}
-.oferta-col-titulo.open{border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom:none;background:var(--color-store);color:#fff}
-.oferta-col-titulo .acord-arrow{font-size:12px;transition:transform .3s}
-.oferta-col-titulo.open .acord-arrow{transform:rotate(180deg)}
-.oferta-col-body{border:1px solid var(--grey-300);border-top:none;border-radius:0 0 6px 6px;overflow:hidden;max-height:0;transition:max-height .4s ease}
-.oferta-col-body.open{max-height:2000px}
-
-.oferta-item{background:#fff;padding:14px 16px;display:flex;flex-direction:column;gap:6px;border-bottom:1px solid var(--grey-300)}
-.oferta-item:last-child{border-bottom:none}
-.oferta-badge{display:inline-block;background:var(--red);color:#fff;font-size:9px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;padding:3px 8px;border-radius:2px;align-self:flex-start}
-.oferta-nombre{font-family:var(--font-libre);color:var(--color-store-font);font-size:14px;font-weight:700;line-height:1.3}
-.oferta-detalle{font-size:11px;color:var(--grey-100)}
-.oferta-precio{font-size:20px;font-weight:900;color:var(--color-store-font)}
+.ofertas-filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.ofertas-filtro{border:1px solid var(--grey-300);border-radius:999px;background:#fff;color:var(--color-store-font);padding:10px 18px;font-size:12px;font-weight:800;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.ofertas-filtro:hover{border-color:var(--color-store)}
+.ofertas-filtro.active{border-color:var(--color-store);background:var(--color-store);color:#fff}
+.ofertas-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.oferta-card{display:flex;min-width:0;flex-direction:column;overflow:hidden;border:1px solid var(--grey-300);border-radius:8px;background:#fff;cursor:pointer;transition:box-shadow .2s,transform .2s,border-color .2s}
+.oferta-card:hover{border-color:#bbc5dd;box-shadow:0 10px 26px rgba(3,19,67,.12);transform:translateY(-2px)}
+.oferta-card[hidden]{display:none}
+.oferta-imagen{position:relative;height:230px;overflow:hidden;background:var(--grey-500)}
+.oferta-imagen img{width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.oferta-card:hover .oferta-imagen img{transform:scale(1.025)}
+.oferta-imagen img[src*="ganadera-logo"]{object-fit:contain;padding:48px;background:#fff}
+.oferta-badge{position:absolute;top:14px;left:14px;display:inline-block;background:var(--red);color:#fff;font-size:10px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;padding:6px 10px;border-radius:2px;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.oferta-info{display:flex;flex:1;flex-direction:column;padding:18px}
+.oferta-nombre{margin:5px 0 0;font-family:var(--font-title);color:var(--color-store-font);font-size:23px;font-weight:900;line-height:1.2}
+.oferta-detalle{font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--red)}
+.oferta-recomendacion{min-height:42px;margin:12px 0 0;color:var(--grey);font-size:12px;line-height:1.5}
+.oferta-precio{margin-top:14px;font-size:22px;font-weight:900;color:var(--color-store-font)}
 .oferta-precio span{font-size:12px;font-weight:400;color:var(--grey-100)}
-.btn-oferta{width:100%;background:var(--color-store);color:#fff;border:none;padding:10px;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:1px;cursor:pointer;border-radius:3px;margin-top:4px;transition:filter .2s}
+.oferta-accion{display:flex;flex-direction:column;gap:7px;margin-top:auto;padding-top:14px}
+.oferta-preparacion-hint,.oferta-carrito-resumen{color:var(--grey-100);font-size:11px;line-height:1.35;text-align:center}
+.oferta-carrito-resumen{color:var(--color-store-font);font-weight:800}
+.btn-oferta{width:100%;background:var(--color-store);color:#fff;border:none;padding:12px;font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:1px;cursor:pointer;border-radius:3px;margin-top:auto;transition:filter .2s}
 .btn-oferta:hover{filter:brightness(1.1)}
-.oferta-controles{display:flex;align-items:center;justify-content:space-between;margin-top:4px;border:2px solid var(--color-store);border-radius:3px;overflow:hidden}
+.oferta-controles{display:flex;align-items:center;justify-content:space-between;margin-top:auto;border:2px solid var(--color-store);border-radius:3px;overflow:hidden}
 .oferta-controles button{background:var(--color-store);color:#fff;border:none;width:40px;height:36px;font-size:18px;cursor:pointer}
 .oferta-controles span{flex:1;text-align:center;font-weight:900;font-size:13px;color:var(--color-store-font)}
-@media(max-width:980px){.ofertas-cols-wrap{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.ofertas-cols-wrap{grid-template-columns:1fr}}
+@media(max-width:980px){.ofertas-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+  .ofertas-filtros{flex-wrap:nowrap;overflow-x:auto;margin-right:-16px;padding-right:16px;scrollbar-width:none}
+  .ofertas-filtros::-webkit-scrollbar{display:none}
+  .ofertas-filtro{flex:0 0 auto}
+  .ofertas-grid{grid-template-columns:1fr}
+  .oferta-imagen{height:220px}
+  .oferta-recomendacion{min-height:0}
+}
 
 /* ---- MAYORISTA FORM ---- */
 .mayorista-wrap{max-width:640px;margin:0 auto}

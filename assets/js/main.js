@@ -431,7 +431,9 @@ const PREPARACIONES_PRODUCTOS = {
 };
 
 function preparacionesProducto(nombre) {
-  return PREPARACIONES_PRODUCTOS[nombre] || [];
+  return PREPARACIONES_PRODUCTOS[nombre]
+    || PREPARACIONES_PRODUCTOS[nombreProductoBaseOferta(nombre)]
+    || [];
 }
 
 function tieneMenuPreparacion(nombre) {
@@ -462,6 +464,7 @@ function esProductoPorUnidad(nombre, categoria, preparacion = "") {
 }
 
 function pasoProducto(nombre, categoria, preparacion = "") {
+  if (categoria === "OFERTA") return kgDesdeNombre(nombre);
   if (esProductoPorUnidad(nombre, categoria, preparacion)) return 1;
 
   const pasoPersonalizado = PASOS_PERSONALIZADOS_POR_KG[nombre];
@@ -476,6 +479,13 @@ function pasoProducto(nombre, categoria, preparacion = "") {
 }
 
 function mostrarCantidad(cantidad, nombre, categoria, preparacion = "") {
+  if (categoria === "OFERTA") {
+    const kgPorPack = kgDesdeNombre(nombre);
+    const packs = Math.round(cantidad / kgPorPack);
+    const etiqueta = packs === 1 ? "pack" : "packs";
+    return `${packs} ${etiqueta} (${cantidad.toLocaleString("es-AR")} kg)`;
+  }
+
   if (esProductoPorUnidad(nombre, categoria, preparacion)) {
     const etiqueta = cantidad === 1 ? "unidad" : "unidades";
     return `${cantidad} ${etiqueta}`;
@@ -822,11 +832,13 @@ function actualizarCarrito() {
       ? kgDesdeNombre(item.nombre)
       : pasoProducto(item.nombre, item.categoria, item.preparacion || "");
 
-    const cantidadTexto = esUnidad
-      ? item.cantidad === 1
-        ? "1 unidad"
-        : `${item.cantidad} unidades`
-      : `${item.cantidad} kg`;
+    const cantidadTexto = esOferta
+      ? mostrarCantidad(item.cantidad, item.nombre, item.categoria, item.preparacion || "")
+      : esUnidad
+        ? item.cantidad === 1
+          ? "1 unidad"
+          : `${item.cantidad} unidades`
+        : `${item.cantidad} kg`;
 
     const catLabel = esOferta
       ? `<span class="ci-cat" style="color:var(--red);font-weight:700">OFERTA</span>`
@@ -1046,14 +1058,22 @@ function cambiarCantidad(idx, delta) {
   carrito[idx].cantidad = Math.round((carrito[idx].cantidad + delta) * 100) / 100;
   if (carrito[idx].cantidad <= 0) carrito.splice(idx, 1);
   actualizarCarrito();
-  actualizarControlTarjeta(item.nombre, item.categoria, item.precio);
+  actualizarControlItemCarrito(item);
 }
 
 function eliminarItem(idx) {
   const item = carrito[idx];
   carrito.splice(idx, 1);
   actualizarCarrito();
-  if (item) actualizarControlTarjeta(item.nombre, item.categoria, item.precio);
+  if (item) actualizarControlItemCarrito(item);
+}
+
+function actualizarControlItemCarrito(item) {
+  if (item.categoria === "OFERTA") {
+    actualizarControlOferta(item.nombre, item.precio, kgDesdeNombre(item.nombre));
+    return;
+  }
+  actualizarControlTarjeta(item.nombre, item.categoria, item.precio);
 }
 
 function abrirCarrito() {
@@ -1075,27 +1095,49 @@ function cerrarCarrito() {
   document.getElementById("carrito-overlay").classList.remove("open");
 }
 
+function limpiarAclaracionPedido(texto = "") {
+  return String(texto).trim().replace(/^\(|\)$/g, "").trim();
+}
+
+function datosOfertaPedido(item) {
+  const nombreSinPeso = item.nombre
+    .replace(/\b\d+(?:[.,]\d+)?\s*kg\b/i, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  const aclaracionEnNombre = nombreSinPeso.match(/^(.*?)\s*\(([^()]*)\)\s*$/);
+  const nombre = (aclaracionEnNombre ? aclaracionEnNombre[1] : nombreSinPeso).trim();
+  const aclaraciones = [
+    aclaracionEnNombre ? aclaracionEnNombre[2] : "",
+    item.preparacion || "",
+    "OFERTA"
+  ].map(limpiarAclaracionPedido).filter(Boolean);
+
+  return { nombre, aclaraciones };
+}
+
+function formatearLineaPedido(item) {
+  if (item.categoria === "OFERTA") {
+    const { nombre, aclaraciones } = datosOfertaPedido(item);
+    const cantidad = Number(item.cantidad).toString();
+    return `• ${cantidad} KG ${nombre} (${aclaraciones.join(", ")})`.toUpperCase();
+  }
+
+  if (esProductoPorUnidad(item.nombre, item.categoria, item.preparacion || "")) {
+    const textoUnidad = item.cantidad === 1
+      ? "1 unidad"
+      : `${item.cantidad} unidades`;
+
+    const precioLinea = precioUnitarioCarrito(item) * item.cantidad;
+    const sufijoEstimado = esProductoUnidadPesoVariable(item.nombre, item.preparacion || "") ? " aprox." : "";
+    return `• ${item.nombre}${item.preparacion ? ` — ${item.preparacion}` : ""}: ${textoUnidad} — ${formatPrecio(precioLinea)}${sufijoEstimado}`;
+  }
+
+  return `• ${item.nombre}${item.preparacion ? ` — ${item.preparacion}` : ""}: ${item.cantidad} kg — $${formatPrecio(item.precio * item.cantidad)}`;
+}
+
 function enviarPedidoConfirmado() {
   if (!carrito.length || (modalidadPedido === "envio" && obtenerTotalCarrito() < MINIMO_COMPRA)) return;
-  const lineas = carrito.map(i => {
-    if (i.categoria === "OFERTA") {
-      const kg = kgDesdeNombre(i.nombre);
-      const packs = Math.round(i.cantidad / kg);
-      return `• [OFERTA] ${i.nombre} x${packs} — $${formatPrecio(i.precio * packs)}`;
-    }
-
-    if (esProductoPorUnidad(i.nombre, i.categoria, i.preparacion || "")) {
-      const textoUnidad = i.cantidad === 1
-        ? "1 unidad"
-        : `${i.cantidad} unidades`;
-
-      const precioLinea = precioUnitarioCarrito(i) * i.cantidad;
-      const sufijoEstimado = esProductoUnidadPesoVariable(i.nombre, i.preparacion || "") ? " aprox." : "";
-      return `• ${i.nombre}${i.preparacion ? ` — ${i.preparacion}` : ""}: ${textoUnidad} — ${formatPrecio(precioLinea)}${sufijoEstimado}`;
-    }
-
-    return `• ${i.nombre}${i.preparacion ? ` — ${i.preparacion}` : ""}: ${i.cantidad} kg — $${formatPrecio(i.precio * i.cantidad)}`;
-  }).join("\n");
+  const lineas = carrito.map(formatearLineaPedido).join("\n");
 
   const totalNum = carrito.reduce((s, i) => s + subtotalItemCarrito(i), 0);
 
@@ -1268,12 +1310,16 @@ function tarjetaProducto(p) {
 
 function abrirProductoDetalle(nombreCodificado) {
   const nombre = decodeURIComponent(nombreCodificado);
-  const producto = todosLosProductos.find(p => p.nombre === nombre && p.categoria !== "Combos");
+  const producto = todosLosProductos.find(p => p.nombre === nombre);
   const overlay = document.getElementById("producto-modal-overlay");
   if (!producto || !overlay) return;
 
-  gaTrackCarrito("view_item", [gaItemCarrito({ ...producto, cantidad: pasoProducto(producto.nombre, producto.categoria) })]);
-  productoModalActual = producto;
+  const esOferta = producto.categoria === "Combos";
+  productoModalActual = esOferta ? { ...producto, categoria: "OFERTA" } : producto;
+  gaTrackCarrito("view_item", [gaItemCarrito({
+    ...productoModalActual,
+    cantidad: pasoProducto(productoModalActual.nombre, productoModalActual.categoria)
+  })]);
   productoModalTrigger = document.activeElement;
 
   const opcionesPreparacion = preparacionesProducto(producto.nombre);
@@ -1282,7 +1328,9 @@ function abrirProductoDetalle(nombreCodificado) {
     : carrito.find(i => i.nombre === producto.nombre && !i.preparacion);
   preparacionProductoModal = "";
   cantidadProductoModalAjustada = false;
-  cantidadProductoModal = item ? item.cantidad : pasoProducto(producto.nombre, producto.categoria, preparacionProductoModal);
+  cantidadProductoModal = item
+    ? item.cantidad
+    : pasoProducto(productoModalActual.nombre, productoModalActual.categoria, preparacionProductoModal);
 
   const imagenProducto = obtenerImagenProducto(producto);
   const imagen = document.getElementById("producto-modal-imagen");
@@ -1293,19 +1341,25 @@ function abrirProductoDetalle(nombreCodificado) {
     imagen.src = imagenProducto.fallback;
   };
 
-  document.getElementById("producto-modal-categoria").textContent = producto.categoria;
-  document.getElementById("producto-modal-nombre").textContent = producto.nombre;
+  document.getElementById("producto-modal-categoria").textContent = esOferta
+    ? `OFERTA · PACK ${kgDesdeNombre(producto.nombre).toLocaleString("es-AR")} KG`
+    : producto.categoria;
+  document.getElementById("producto-modal-nombre").textContent = esOferta
+    ? nombreProductoBaseOferta(producto.nombre)
+    : producto.nombre;
 
   const recomendacion = document.getElementById("producto-modal-recomendacion");
   recomendacion.textContent = RECOMENDACIONES_PRODUCTOS[producto.nombre] || "";
   recomendacion.hidden = !recomendacion.textContent;
 
   document.getElementById("producto-modal-precio").textContent = `$ ${formatPrecio(producto.precio)}`;
-  document.getElementById("producto-modal-unidad").textContent = configuracionProductoUnidadPesoVariable(producto.nombre)
-    ? "/ kg"
-    : esProductoPorUnidad(producto.nombre, producto.categoria)
-      ? "/ unidad"
-      : "/ kg";
+  document.getElementById("producto-modal-unidad").textContent = esOferta
+    ? "/ pack"
+    : configuracionProductoUnidadPesoVariable(producto.nombre)
+      ? "/ kg"
+      : esProductoPorUnidad(producto.nombre, producto.categoria)
+        ? "/ unidad"
+        : "/ kg";
   let avisoUnidad = document.getElementById("producto-modal-aviso-unidad");
   if (!avisoUnidad) {
     avisoUnidad = document.createElement("p");
@@ -1339,6 +1393,7 @@ function actualizarPresentacionCompraProductoDetalle() {
   if (!productoModalActual) return;
 
   const preparacion = preparacionProductoModal || "";
+  const esOferta = productoModalActual.categoria === "OFERTA";
   const porUnidad = esProductoPorUnidad(
     productoModalActual.nombre,
     productoModalActual.categoria,
@@ -1349,9 +1404,11 @@ function actualizarPresentacionCompraProductoDetalle() {
     productoModalActual.categoria,
     preparacion
   );
-  document.getElementById("producto-modal-paso").textContent = porUnidad
-    ? "Podés sumar o restar de a 1 unidad."
-    : `Podés sumar o restar de a ${paso.toLocaleString("es-AR")} kg.`;
+  document.getElementById("producto-modal-paso").textContent = esOferta
+    ? `Podés sumar o restar packs de ${paso.toLocaleString("es-AR")} kg.`
+    : porUnidad
+      ? "Podés sumar o restar de a 1 unidad."
+      : `Podés sumar o restar de a ${paso.toLocaleString("es-AR")} kg.`;
 
   const avisoUnidad = document.getElementById("producto-modal-aviso-unidad");
   const configuracionUnidad = configuracionUnidadPesoVariable(
@@ -1415,10 +1472,14 @@ function actualizarCantidadProductoDetalle() {
     productoModalActual.categoria,
     preparacionProductoModal
   );
-  const total = precioUnitarioCarrito({
+  const itemModal = {
     ...productoModalActual,
+    cantidad: cantidadProductoModal,
     preparacion: preparacionProductoModal
-  }) * cantidadProductoModal;
+  };
+  const total = productoModalActual.categoria === "OFERTA"
+    ? subtotalItemCarrito(itemModal)
+    : precioUnitarioCarrito(itemModal) * cantidadProductoModal;
 
   document.getElementById("producto-modal-cantidad-texto").textContent = texto;
   document.getElementById("producto-modal-total").textContent = `$ ${formatPrecio(total)}`;
@@ -1449,7 +1510,15 @@ function confirmarProductoDetalle() {
 
   actualizarCarrito();
   animarBadge();
-  actualizarControlTarjeta(productoModalActual.nombre, productoModalActual.categoria, productoModalActual.precio);
+  if (productoModalActual.categoria === "OFERTA") {
+    actualizarControlOferta(
+      productoModalActual.nombre,
+      productoModalActual.precio,
+      kgDesdeNombre(productoModalActual.nombre)
+    );
+  } else {
+    actualizarControlTarjeta(productoModalActual.nombre, productoModalActual.categoria, productoModalActual.precio);
+  }
   cerrarProductoDetalle();
 }
 
@@ -1752,33 +1821,87 @@ function kgDesdeNombre(nombre) {
   return match ? parseFloat(match[1].replace(",", ".")) : 1;
 }
 
+function nombreProductoBaseOferta(nombre) {
+  return String(nombre).replace(/\s+\d+(?:[.,]\d+)?\s*kg\s*$/i, "").trim();
+}
+
+function resumenOfertaEnCarrito(nombre, kg) {
+  const cantidadKg = carrito
+    .filter(item => item.nombre === nombre)
+    .reduce((total, item) => total + Number(item.cantidad), 0);
+  return Math.round(cantidadKg / kg);
+}
+
+function controlOfertaHtml(nombre, precio, kg) {
+  const nombreEscapado = escapeArg(nombre);
+  const precioEscapado = escapeArg(String(precio));
+  const id = "oferta-" + nombre.replace(/[^a-zA-Z0-9]/g, "-");
+  const packs = resumenOfertaEnCarrito(nombre, kg);
+
+  if (tieneMenuPreparacion(nombre)) {
+    const resumen = packs > 0
+      ? `<span class="oferta-carrito-resumen">${packs} ${packs === 1 ? "pack" : "packs"} en el carrito</span>`
+      : `<span class="oferta-preparacion-hint">Elegí cómo querés recibirlo</span>`;
+    return `<div class="oferta-accion" id="${id}">${resumen}<button class="btn-oferta" onclick="event.stopPropagation(); abrirProductoDetalle('${encodeURIComponent(nombre)}')">Elegir presentación</button></div>`;
+  }
+
+  if (packs > 0) {
+    return `<div class="oferta-controles" id="${id}">
+      <button onclick="event.stopPropagation(); restarOferta('${nombreEscapado}', '${precioEscapado}', ${kg})" aria-label="Restar un pack">−</button>
+      <span>${packs} ${packs === 1 ? "pack" : "packs"}</span>
+      <button onclick="event.stopPropagation(); sumarOferta('${nombreEscapado}', '${precioEscapado}', ${kg})" aria-label="Sumar un pack">+</button>
+    </div>`;
+  }
+
+  return `<button class="btn-oferta" id="${id}" onclick="event.stopPropagation(); agregarOferta('${nombreEscapado}', '${precioEscapado}', ${kg})">Agregar al carrito</button>`;
+}
+
 function tarjetaOferta(p) {
   const kg = kgDesdeNombre(p.nombre);
-  const nombreEscapado = escapeArg(p.nombre);
-  const precioEscapado = escapeArg(String(p.precio));
-  const id = "oferta-" + p.nombre.replace(/[^a-zA-Z0-9]/g, "-");
-  const item = carrito.find(i => i.nombre === p.nombre);
-
-  const btnHtml = item
-    ? `<div class="oferta-controles" id="${id}">
-        <button onclick="restarOferta('${nombreEscapado}', '${precioEscapado}', ${kg})">−</button>
-        <span>${item.cantidad} kg</span>
-        <button onclick="sumarOferta('${nombreEscapado}', '${precioEscapado}', ${kg})">+</button>
-       </div>`
-    : `<button class="btn-oferta" id="${id}" onclick="agregarOferta('${nombreEscapado}', '${precioEscapado}', ${kg})">+ Agregar al carrito</button>`;
+  const categoria = categoriaCombo(p.nombre);
+  const imagenProducto = obtenerImagenProducto(p);
+  const recomendacion = RECOMENDACIONES_PRODUCTOS[p.nombre] || RECOMENDACIONES_PRODUCTOS[nombreProductoBaseOferta(p.nombre)] || "";
+  const nombreCodificado = encodeURIComponent(p.nombre).replace(/'/g, "%27");
 
   return `
-  <div class="oferta-item">
-    <span class="oferta-badge">OFERTA</span>
-    <div class="oferta-nombre">${escapeHtml(p.nombre)}</div>
-    <div class="oferta-detalle">Pack de ${kg} kg</div>
-    <div class="oferta-precio">$ ${formatPrecio(p.precio)} <span>/ pack</span></div>
-    ${btnHtml}
+  <article class="oferta-card" data-oferta-categoria="${categoria}" onclick="if (!event.target.closest('button')) abrirProductoDetalle('${nombreCodificado}')">
+    <div class="oferta-imagen">
+      <img src="${imagenProducto.src}" alt="${escapeHtml(nombreProductoBaseOferta(p.nombre))}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${imagenProducto.fallback}'">
+      <span class="oferta-badge">OFERTA</span>
+    </div>
+    <div class="oferta-info">
+      <div class="oferta-detalle">${categoria} · Pack de ${kg.toLocaleString("es-AR")} kg</div>
+      <h3 class="oferta-nombre">${escapeHtml(nombreProductoBaseOferta(p.nombre))}</h3>
+      ${recomendacion ? `<p class="oferta-recomendacion">${escapeHtml(recomendacion)}</p>` : ""}
+      <div class="oferta-precio">$ ${formatPrecio(p.precio)} <span>/ pack</span></div>
+      ${controlOfertaHtml(p.nombre, p.precio, kg)}
+    </div>
+  </article>`;
+}
+
+function filtrarOfertas(categoria, boton) {
+  document.querySelectorAll(".ofertas-filtro").forEach(actual => {
+    const activo = actual === boton;
+    actual.classList.toggle("active", activo);
+    actual.setAttribute("aria-pressed", String(activo));
+  });
+  document.querySelectorAll(".oferta-card").forEach(card => {
+    card.hidden = categoria !== "Todas" && card.dataset.ofertaCategoria !== categoria;
+  });
+}
+
+function filtrosOfertasHtml(combos) {
+  const presentes = new Set(combos.map(p => categoriaCombo(p.nombre)));
+  const categorias = ["Todas", "Vacuno", "Pollo", "Cerdo", "Elaborados"].filter(
+    categoria => categoria === "Todas" || presentes.has(categoria)
+  );
+  return `<div class="ofertas-filtros" role="group" aria-label="Filtrar ofertas por tipo de carne">
+    ${categorias.map((categoria, indice) => `<button class="ofertas-filtro${indice === 0 ? " active" : ""}" type="button" aria-pressed="${indice === 0}" onclick="filtrarOfertas('${categoria}', this)">${categoria}</button>`).join("")}
   </div>`;
 }
 
 function agregarOferta(nombre, precio, kg) {
-  const existente = carrito.find(i => i.nombre === nombre);
+  const existente = carrito.find(i => i.nombre === nombre && !i.preparacion);
   if (existente) {
     existente.cantidad = Math.round((existente.cantidad + kg) * 10) / 10;
   } else {
@@ -1801,7 +1924,7 @@ function agregarOferta(nombre, precio, kg) {
 function sumarOferta(nombre, precio, kg) { agregarOferta(nombre, precio, kg); }
 
 function restarOferta(nombre, precio, kg) {
-  const idx = carrito.findIndex(i => i.nombre === nombre);
+  const idx = carrito.findIndex(i => i.nombre === nombre && !i.preparacion);
   if (idx === -1) return;
   carrito[idx].cantidad = Math.round((carrito[idx].cantidad - kg) * 10) / 10;
   if (carrito[idx].cantidad <= 0) carrito.splice(idx, 1);
@@ -1813,51 +1936,13 @@ function actualizarControlOferta(nombre, precio, kg) {
   const id = "oferta-" + nombre.replace(/[^a-zA-Z0-9]/g, "-");
   const cont = document.getElementById(id);
   if (!cont) return;
-  const nombreEscapado = escapeArg(nombre);
-  const precioEscapado = escapeArg(String(precio));
-  const item = carrito.find(i => i.nombre === nombre);
-  if (!item) {
-    cont.outerHTML = `<button class="btn-oferta" id="${id}" onclick="agregarOferta('${nombreEscapado}', '${precioEscapado}', ${kg})">+ Agregar al carrito</button>`;
-  } else {
-    cont.outerHTML = `<div class="oferta-controles" id="${id}">
-      <button onclick="restarOferta('${nombreEscapado}', '${precioEscapado}', ${kg})">−</button>
-      <span>${item.cantidad} kg</span>
-      <button onclick="sumarOferta('${nombreEscapado}', '${precioEscapado}', ${kg})">+</button>
-    </div>`;
-  }
+  cont.outerHTML = controlOfertaHtml(nombre, precio, kg);
 }
 
 function renderOfertas(combos) {
   const cont = document.getElementById("ofertas-cols");
   if (!cont) return;
-
-  const grupos = {};
-  combos.forEach(p => {
-    const cat = categoriaCombo(p.nombre);
-    if (!grupos[cat]) grupos[cat] = [];
-    grupos[cat].push(p);
-  });
-
-  const orden = ["Vacuno", "Pollo", "Cerdo", "Elaborados"];
-  const cats = orden.filter(c => grupos[c]);
-  Object.keys(grupos).forEach(c => { if (!cats.includes(c)) cats.push(c); });
-
-  cont.innerHTML = cats.map(cat => `
-    <div>
-      <div class="oferta-col-titulo" onclick="toggleOfertaCol(this)">
-        ${cat}
-        <span class="acord-arrow">▼</span>
-      </div>
-      <div class="oferta-col-body">
-        ${grupos[cat].map(tarjetaOferta).join("")}
-      </div>
-    </div>
-  `).join("");
-}
-
-function toggleOfertaCol(titulo) {
-  titulo.classList.toggle("open");
-  titulo.nextElementSibling.classList.toggle("open");
+  cont.innerHTML = `${filtrosOfertasHtml(combos)}<div class="ofertas-grid">${combos.map(tarjetaOferta).join("")}</div>`;
 }
 
 async function renderProductos() {
@@ -2095,7 +2180,7 @@ function irAProducto(nombreEnc, catEnc, esCombo) {
 function highlightProducto(nombre, esCombo) {
   setTimeout(() => {
     const prefix = esCombo ? "oferta-" : "prod-";
-    const claseCard = esCombo ? ".oferta-item" : ".prod-card";
+    const claseCard = esCombo ? ".oferta-card" : ".prod-card";
     const id = prefix + nombre.replace(/[^a-zA-Z0-9]/g, "-");
     const card = document.getElementById(id)?.closest(claseCard) || document.getElementById(id);
     if (!card) return;
