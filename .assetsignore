@@ -5,6 +5,7 @@
 .wrangler
 node_modules
 docs
+tests
 Claude outputs
 README.md
 wrangler.jsonc
