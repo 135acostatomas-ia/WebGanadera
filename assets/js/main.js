@@ -194,7 +194,7 @@ const PRODUCTOS_UNIDAD_PESO_VARIABLE = {
     pesoEstimadoKg: 3
   },
   "Costillar": {
-    pesoEstimadoKg: 11,
+    pesoEstimadoKg: 10,
     preparacionesUnidad: ["", "Entero"],
     avisoPresentacion: "Cada unidad es un costillar entero de entre 10 y 12 kg."
   },
